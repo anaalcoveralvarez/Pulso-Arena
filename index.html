@@ -56,7 +56,6 @@
       overflow: hidden;
     }
 
-    /* Barra superior compacta y 100% funcional */
     #hud {
       width: 100%;
       display: grid;
@@ -175,7 +174,6 @@
       z-index: 1;
     }
 
-    /* Overlays con scroll interno y barra inferior fija para que NADA quede cortado */
     .overlay {
       position: absolute;
       inset: 0;
@@ -934,6 +932,23 @@
         }
       }
 
+      function bindTap(el, handler) {
+        let lastFired = 0;
+        const run = (ev) => {
+          const now = Date.now();
+          if (now - lastFired < 260) return;
+          lastFired = now;
+          if (ev) {
+            ev.stopPropagation();
+            if (ev.cancelable) ev.preventDefault();
+          }
+          handler(ev);
+        };
+        el.addEventListener('pointerup', run);
+        el.addEventListener('touchend', run, { passive: false });
+        el.addEventListener('click', run);
+      }
+
       function renderPlayerChips() {
         playersGrid.innerHTML = '';
         PLAYERS.forEach((p) => {
@@ -943,10 +958,7 @@
           btn.style.setProperty('--slot-color', p.color);
           const rec = getPlayerBest(p.id, gameMode);
           btn.innerHTML = `<span class="slot-dot"></span><span>${p.id}</span><span class="chip-rec">${rec.toLocaleString('es-ES')}</span>`;
-          btn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            selectPlayer(p.id);
-          });
+          bindTap(btn, () => selectPlayer(p.id));
           playersGrid.appendChild(btn);
         });
         startBtn.textContent = `¡JUGAR COMO ${currentPlayer.toUpperCase()}!`;
@@ -977,8 +989,7 @@
       }
 
       modeButtons.forEach((btn) => {
-        btn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
+        bindTap(btn, () => {
           gameMode = btn.dataset.mode;
           modeButtons.forEach((b) => b.classList.toggle('active', b === btn));
           renderPlayerChips();
@@ -1301,9 +1312,7 @@
           state = 'playing';
           pauseOverlay.classList.add('hidden');
           updateHUD();
-        } else if (state === 'menu') {
-          startGame();
-        } else if (state === 'gameover') {
+        } else if (state === 'menu' || state === 'gameover') {
           startGame();
         }
       }
@@ -1514,14 +1523,9 @@
         keysPressed.delete(e.code);
       });
 
-      // Botones superiores (HUD)
-      pauseBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        togglePause();
-      });
+      bindTap(pauseBtn, togglePause);
 
-      switchPlayerBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
+      bindTap(switchPlayerBtn, () => {
         if (state === 'menu') {
           const idx = PLAYERS.findIndex((p) => p.id === currentPlayer);
           const next = PLAYERS[(idx + 1) % PLAYERS.length];
@@ -1531,48 +1535,16 @@
         }
       });
 
-      soundBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        sound.toggleMute();
-      });
-
-      // Botones de overlays
-      startBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        startGame();
-      });
-      viewRecordsBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        openLeaderboardView();
-      });
-      resumeBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        togglePause();
-      });
-      restartPauseBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        startGame();
-      });
-      menuPauseBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        openPlayerMenu();
-      });
-      retryBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        startGame();
-      });
-      changePlayerEndBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        openPlayerMenu();
-      });
-      whatsappShareBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        openWhatsAppShare();
-      });
-      copyScoreBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        copySummaryToClipboard();
-      });
+      bindTap(soundBtn, () => sound.toggleMute());
+      bindTap(startBtn, startGame);
+      bindTap(viewRecordsBtn, openLeaderboardView);
+      bindTap(resumeBtn, togglePause);
+      bindTap(restartPauseBtn, startGame);
+      bindTap(menuPauseBtn, openPlayerMenu);
+      bindTap(retryBtn, startGame);
+      bindTap(changePlayerEndBtn, openPlayerMenu);
+      bindTap(whatsappShareBtn, openWhatsAppShare);
+      bindTap(copyScoreBtn, copySummaryToClipboard);
 
       function update(dt) {
         if (state === 'paused') return;
