@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PULSO ARENA — Arcade</title>
+  <title>PULSO ARENA — Edición Clan de 5</title>
   <style>
     :root {
       --bg-dark: #090614;
@@ -120,16 +120,13 @@
       border: 1.5px solid rgba(0, 245, 212, 0.5);
       color: var(--neon-cyan);
       border-radius: 10px;
-      min-width: 38px;
+      width: 38px;
       height: 38px;
-      padding: 0 7px;
-      font-size: 0.82rem;
-      font-weight: 900;
+      font-size: 1rem;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
       flex-shrink: 0;
       transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
@@ -221,33 +218,19 @@
 
     .subtitle {
       color: var(--text-muted);
-      font-size: clamp(0.78rem, 1.85vw, 0.92rem);
-      max-width: 560px;
-      margin-bottom: 10px;
-      line-height: 1.36;
-    }
-
-    .target-goal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(155, 93, 229, 0.16);
-      border: 1px solid rgba(155, 93, 229, 0.5);
-      color: var(--neon-yellow);
-      font-size: 0.72rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-size: clamp(0.8rem, 1.9vw, 0.95rem);
+      max-width: 580px;
+      margin-bottom: 12px;
+      line-height: 1.38;
     }
 
     .section-label {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1.1px;
       color: var(--neon-cyan);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .players-grid {
@@ -255,8 +238,8 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 7px;
-      max-width: 660px;
-      margin-bottom: 10px;
+      max-width: 680px;
+      margin-bottom: 12px;
     }
 
     .player-chip {
@@ -264,8 +247,8 @@
       border: 2px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -286,17 +269,8 @@
       color: var(--neon-yellow);
     }
 
-    .slot-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--slot-color, var(--neon-cyan));
-      box-shadow: 0 0 8px var(--slot-color, var(--neon-cyan));
-      flex-shrink: 0;
-    }
-
     .player-chip .chip-rec {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--neon-cyan);
       background: rgba(9, 6, 20, 0.65);
       padding: 2px 7px;
@@ -308,7 +282,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 7px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .mode-pill {
@@ -317,7 +291,7 @@
       color: var(--text-muted);
       border-radius: 10px;
       padding: 6px 11px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -333,19 +307,19 @@
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      max-width: 660px;
+      gap: 8px;
+      max-width: 640px;
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .rule-card {
       background: rgba(25, 16, 52, 0.85);
       border: 1.5px solid rgba(255, 255, 255, 0.1);
       border-radius: 11px;
-      padding: 7px 9px;
-      font-size: 0.72rem;
-      line-height: 1.28;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.3;
     }
 
     .rule-title {
@@ -356,7 +330,7 @@
 
     .rule-desc {
       color: var(--text-muted);
-      font-size: 0.67rem;
+      font-size: 0.68rem;
     }
 
     .btn-play {
@@ -591,12 +565,11 @@
         font-size: 1.18rem;
       }
       .icon-btn {
-        min-width: 46px;
+        width: 42px;
         height: 42px;
-        padding: 0 9px;
         border-radius: 12px;
         border-width: 2px;
-        font-size: 0.92rem;
+        font-size: 1.1rem;
       }
       .footer-hint {
         font-size: 0.7rem;
@@ -616,7 +589,7 @@
   <div id="game-shell">
     <div id="hud">
       <div class="hud-box">
-        <span class="hud-label" id="score-label">Puntos · J1</span>
+        <span class="hud-label" id="score-label">Puntos · Jorge</span>
         <span class="hud-value" id="score-val">0</span>
       </div>
       <div class="hud-box" id="combo-box">
@@ -628,10 +601,10 @@
         <span class="hud-value" id="time-val">60.0s</span>
       </div>
       <div class="hud-box">
-        <span class="hud-label" id="best-label">Récord J1</span>
+        <span class="hud-label" id="best-label">Récord Jorge</span>
         <span class="hud-value" id="best-val">0</span>
       </div>
-      <button class="icon-btn" id="switch-player-btn" title="Cambiar jugador" aria-label="Cambiar jugador">👤<span id="hud-slot-badge">J1</span></button>
+      <button class="icon-btn" id="switch-player-btn" title="Cambiar jugador" aria-label="Cambiar jugador">👤</button>
       <button class="icon-btn" id="sound-btn" title="Activar / Silenciar sonido" aria-label="Sonido">🔊</button>
     </div>
 
@@ -640,15 +613,13 @@
 
       <!-- Pantalla de Inicio -->
       <div class="overlay" id="start-overlay">
-        <div class="badge">Modo Arcade · 60s</div>
+        <div class="badge">Edición Clan de 5 · 60s</div>
         <h1 class="title">PULSO ARENA</h1>
         <p class="subtitle">
-          Elige tu slot en este dispositivo, encadena combos, activa el modo <strong>FIEBRE</strong> y aprovecha los extras en pista.
+          Cada móvil guarda su propio récord por hermano en el navegador. Elige quién juega hoy, activa el modo <strong>FIEBRE</strong> y rompe la marca del clan.
         </p>
 
-        <div class="target-goal-pill" id="target-goal-pill">🎯 Récord del modo: 0 pts</div>
-
-        <div class="section-label">Selecciona slot de jugador</div>
+        <div class="section-label">¿Quién está jugando en este móvil?</div>
         <div class="players-grid" id="players-grid"></div>
 
         <div class="section-label">Estilo de partida</div>
@@ -660,8 +631,8 @@
 
         <div class="rules-grid">
           <div class="rule-card">
-            <span class="rule-title" style="color: var(--neon-cyan);">⚡ Núcleos, ★ & +3s</span>
-            <span class="rule-desc">Los dorados ★ dan más puntos y los verdes <strong>+3s</strong> suman tiempo.</span>
+            <span class="rule-title" style="color: var(--neon-cyan);">⚡ Núcleos & Dorados</span>
+            <span class="rule-desc">Toca rápido para subir combo. ¡Los dorados ★ dan más puntos!</span>
           </div>
           <div class="rule-card">
             <span class="rule-title" style="color: var(--neon-yellow);">🔥 Modo Fiebre</span>
@@ -673,12 +644,12 @@
           </div>
         </div>
 
-        <button class="btn-play" id="start-btn">¡JUGAR COMO JUGADOR 1!</button>
+        <button class="btn-play" id="start-btn">¡JUGAR COMO JORGE!</button>
       </div>
 
       <!-- Pantalla de Fin de Partida -->
       <div class="overlay hidden" id="gameover-overlay">
-        <div class="new-record-banner" id="new-record-banner">🏆 ¡Nuevo Récord en este Dispositivo!</div>
+        <div class="new-record-banner" id="new-record-banner">🏆 ¡Nuevo Récord en este Móvil!</div>
         <div class="badge" id="gameover-badge">Tiempo Agotado</div>
         <h1 class="title">¡FIN DE RONDA!</h1>
 
@@ -699,7 +670,7 @@
 
         <div class="ranking-box">
           <div class="ranking-title">
-            <span>🏅 Récords por slot en este dispositivo</span>
+            <span>🏅 Tabla en este dispositivo</span>
             <span id="ranking-mode-tag" style="color: var(--neon-cyan);">Clásico</span>
           </div>
           <div id="ranking-list"></div>
@@ -720,21 +691,15 @@
     </div>
 
     <div class="footer-hint">
-      Toca los objetivos · ★ Oro · +3s Tiempo · Récord por slot en este dispositivo · <strong>R</strong> reinicia
+      Toca los objetivos · Récord por hermano en este móvil · <strong>R</strong> reinicia
     </div>
   </div>
 
   <script>
     (() => {
-      const PLAYERS = [
-        { id: 'Jugador 1', short: 'J1', color: '#00f5d4' },
-        { id: 'Jugador 2', short: 'J2', color: '#ffd60a' },
-        { id: 'Jugador 3', short: 'J3', color: '#ff2a85' },
-        { id: 'Jugador 4', short: 'J4', color: '#9b5de5' },
-        { id: 'Jugador 5', short: 'J5', color: '#38f28b' }
-      ];
-      const STORAGE_KEY_RECORDS = 'pulso_arena_slots_v1';
-      const STORAGE_KEY_LAST_PLAYER = 'pulso_arena_ultimo_slot_v1';
+      const BROTHERS = ['Jorge', 'Alberto', 'Miguel Ángel', 'Elena', 'Ana'];
+      const STORAGE_KEY_RECORDS = 'pulso_arena_hermanos_v1';
+      const STORAGE_KEY_LAST_PLAYER = 'pulso_arena_ultimo_jugador_v1';
       const ROUND_DURATION = 60.0;
       const GAME_URL = 'https://anaalcoveralvarez.github.io/Pulso-Arena/';
 
@@ -750,12 +715,10 @@
       const timeEl = document.getElementById('time-val');
       const bestLabelEl = document.getElementById('best-label');
       const bestEl = document.getElementById('best-val');
-      const hudSlotBadgeEl = document.getElementById('hud-slot-badge');
 
       const switchPlayerBtn = document.getElementById('switch-player-btn');
       const soundBtn = document.getElementById('sound-btn');
       const playersGrid = document.getElementById('players-grid');
-      const targetGoalPillEl = document.getElementById('target-goal-pill');
       const modeButtons = Array.from(document.querySelectorAll('.mode-pill'));
 
       const startOverlay = document.getElementById('start-overlay');
@@ -777,10 +740,6 @@
 
       let lastSummaryText = '';
 
-      function getPlayerObj(playerId) {
-        return PLAYERS.find((p) => p.id === playerId) || PLAYERS[0];
-      }
-
       function loadRecords() {
         try {
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_RECORDS) || '{}');
@@ -792,8 +751,8 @@
 
       let recordsStore = loadRecords();
       let currentPlayer = localStorage.getItem(STORAGE_KEY_LAST_PLAYER);
-      if (!PLAYERS.some((p) => p.id === currentPlayer)) {
-        currentPlayer = PLAYERS[0].id;
+      if (!BROTHERS.includes(currentPlayer)) {
+        currentPlayer = BROTHERS[0];
       }
       let gameMode = 'classic'; // 'classic' | 'zen' | 'turbo'
 
@@ -803,33 +762,29 @@
         return 'Clásico';
       }
 
-      function getPlayerBest(playerId, mode = gameMode) {
+      function getPlayerBest(player, mode = gameMode) {
         if (!recordsStore[mode]) return 0;
-        return Number(recordsStore[mode][playerId] || 0);
+        return Number(recordsStore[mode][player] || 0);
       }
 
-      function getModeTopBest(mode = gameMode) {
-        return PLAYERS.reduce((maxVal, p) => Math.max(maxVal, getPlayerBest(p.id, mode)), 0);
-      }
-
-      function setPlayerBest(playerId, mode, value) {
+      function setPlayerBest(player, mode, value) {
         if (!recordsStore[mode]) recordsStore[mode] = {};
-        recordsStore[mode][playerId] = Math.floor(value);
+        recordsStore[mode][player] = Math.floor(value);
         try {
           localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(recordsStore));
-          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, playerId);
+          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, player);
         } catch {}
       }
 
       function buildShareMessage(finalPts, peakCombo, bestPts, isNewRecord) {
         const modeName = getModeLabel(gameMode);
         const recordLine = isNewRecord
-          ? `¡NUEVO RÉCORD en este dispositivo: ${bestPts.toLocaleString('es-ES')} pts!`
-          : `Récord en este dispositivo: ${bestPts.toLocaleString('es-ES')} pts`;
+          ? `¡NUEVO RÉCORD en este móvil: ${bestPts.toLocaleString('es-ES')} pts!`
+          : `Récord en este móvil: ${bestPts.toLocaleString('es-ES')} pts`;
 
         return [
           `⚡ PULSO ARENA (${modeName})`,
-          `${currentPlayer}`,
+          `Jugador: ${currentPlayer}`,
           `Puntos: ${finalPts.toLocaleString('es-ES')} · Combo máx.: x${peakCombo}`,
           recordLine,
           `¿Quién supera esto? 👉 ${GAME_URL}`
@@ -866,48 +821,33 @@
 
       copyScoreBtn.addEventListener('click', copySummaryToClipboard);
 
-      function selectPlayer(playerId) {
-        currentPlayer = playerId;
+      function selectPlayer(name) {
+        currentPlayer = name;
         try {
-          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, playerId);
+          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, name);
         } catch {}
         renderPlayerChips();
         updateHUD();
       }
 
-      function renderGoalBanner() {
-        const topBest = getModeTopBest(gameMode);
-        const myBest = getPlayerBest(currentPlayer, gameMode);
-        if (topBest <= 0) {
-          targetGoalPillEl.textContent = `🎯 Sin récord aún en ${getModeLabel(gameMode)} · ¡Estrena el marcador!`;
-        } else if (myBest >= topBest) {
-          targetGoalPillEl.textContent = `👑 ${currentPlayer} lidera en este móvil (${topBest.toLocaleString('es-ES')} pts)`;
-        } else {
-          const diff = topBest - myBest;
-          targetGoalPillEl.textContent = `🎯 Marca a batir: ${topBest.toLocaleString('es-ES')} pts (te faltan ${diff.toLocaleString('es-ES')})`;
-        }
-      }
-
       function renderPlayerChips() {
         playersGrid.innerHTML = '';
-        PLAYERS.forEach((p) => {
+        BROTHERS.forEach((name) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'player-chip' + (p.id === currentPlayer ? ' active' : '');
-          btn.style.setProperty('--slot-color', p.color);
-          const rec = getPlayerBest(p.id, gameMode);
-          btn.innerHTML = `<span class="slot-dot"></span><span>${p.id}</span><span class="chip-rec">${rec.toLocaleString('es-ES')}</span>`;
-          btn.addEventListener('click', () => selectPlayer(p.id));
+          btn.className = 'player-chip' + (name === currentPlayer ? ' active' : '');
+          const rec = getPlayerBest(name, gameMode);
+          btn.innerHTML = `<span>${name}</span><span class="chip-rec">${rec.toLocaleString('es-ES')}</span>`;
+          btn.addEventListener('click', () => selectPlayer(name));
           playersGrid.appendChild(btn);
         });
         startBtn.textContent = `¡JUGAR COMO ${currentPlayer.toUpperCase()}!`;
-        renderGoalBanner();
       }
 
       function renderRanking() {
         rankingModeTagEl.textContent = getModeLabel(gameMode);
-        const sorted = PLAYERS
-          .map((p) => ({ name: p.id, color: p.color, pts: getPlayerBest(p.id, gameMode) }))
+        const sorted = BROTHERS
+          .map((name) => ({ name, pts: getPlayerBest(name, gameMode) }))
           .sort((a, b) => b.pts - a.pts);
 
         const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
@@ -916,11 +856,7 @@
           const row = document.createElement('div');
           row.className = 'rank-row' + (entry.name === currentPlayer ? ' current-player' : '');
           row.innerHTML = `
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="rank-pos">${medals[idx] || (idx + 1 + '.')}</span>
-              <span class="slot-dot" style="--slot-color:${entry.color}"></span>
-              <span>${entry.name}</span>
-            </div>
+            <div><span class="rank-pos">${medals[idx] || (idx + 1 + '.')}</span><span>${entry.name}</span></div>
             <span class="rank-pts">${entry.pts.toLocaleString('es-ES')} pts</span>
           `;
           rankingListEl.appendChild(row);
@@ -955,16 +891,16 @@
           soundBtn.textContent = this.muted ? '🔇' : '🔊';
           if (!this.muted) this.init();
         }
-        playPop(combo = 1, isGold = false, isFever = false, isTime = false) {
+        playPop(combo = 1, isGold = false, isFever = false) {
           if (this.muted) return;
           this.init();
           if (!this.ctx) return;
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          const baseFreq = isTime ? 640 : (isGold ? 560 : 320);
+          const baseFreq = isGold ? 560 : 320;
           const pitchBoost = Math.min(combo * 24, 520) + (isFever ? 140 : 0);
-          osc.type = (isGold || isTime) ? 'triangle' : 'sine';
+          osc.type = isGold ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(baseFreq + pitchBoost, now);
           osc.frequency.exponentialRampToValueAtTime((baseFreq + pitchBoost) * 1.55, now + 0.09);
 
@@ -1089,12 +1025,9 @@
       }
 
       function updateHUD() {
-        const pObj = getPlayerObj(currentPlayer);
         const best = getPlayerBest(currentPlayer, gameMode);
-        scoreLabelEl.textContent = `Puntos · ${pObj.short}`;
-        bestLabelEl.textContent = `Récord ${pObj.short}`;
-        hudSlotBadgeEl.textContent = pObj.short;
-        hudSlotBadgeEl.style.color = pObj.color;
+        scoreLabelEl.textContent = `Puntos · ${currentPlayer}`;
+        bestLabelEl.textContent = `Récord ${currentPlayer}`;
         scoreEl.textContent = Math.floor(score).toLocaleString('es-ES');
         comboEl.textContent = `x${getMultiplier()} (${combo})`;
         timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
@@ -1157,34 +1090,24 @@
 
         const roll = Math.random();
         let type = 'core';
-        const hasTimeOrbOnScreen = targets.some((item) => item.type === 'time');
-
         if (gameMode !== 'zen') {
-          const bombChance = (gameMode === 'turbo' ? 0.20 : 0.16) + elapsedRatio * 0.13;
+          const bombChance = (gameMode === 'turbo' ? 0.21 : 0.17) + elapsedRatio * 0.14;
           if (roll < bombChance) {
             type = 'bomb';
-          } else if (roll < bombChance + 0.17) {
+          } else if (roll < bombChance + 0.18) {
             type = 'gold';
-          } else if (!hasTimeOrbOnScreen && timeLeft < 42 && roll < bombChance + 0.25) {
-            type = 'time';
           }
-        } else {
-          if (roll < 0.22) {
-            type = 'gold';
-          } else if (!hasTimeOrbOnScreen && timeLeft < 42 && roll < 0.31) {
-            type = 'time';
-          }
+        } else if (roll < 0.25) {
+          type = 'gold';
         }
 
-        const baseRadius = type === 'gold' ? 23 : type === 'bomb' ? 26 : type === 'time' ? 24 : 29;
+        const baseRadius = type === 'gold' ? 23 : type === 'bomb' ? 26 : 29;
         const radius = Math.max(19, baseRadius - elapsedRatio * 4);
-        const speed = ((type === 'gold' ? 145 : type === 'time' ? 95 : 70) + elapsedRatio * 120) * speedBoost;
+        const speed = ((type === 'gold' ? 145 : 70) + elapsedRatio * 120) * speedBoost;
         const angle = Math.random() * Math.PI * 2;
 
         const maxLife = (type === 'gold'
           ? Math.max(1.3, 2.05 - elapsedRatio * 0.5)
-          : type === 'time'
-          ? Math.max(1.6, 2.4 - elapsedRatio * 0.5)
           : Math.max(1.65, 2.8 - elapsedRatio * 0.75)) / (gameMode === 'turbo' ? 1.15 : 1.0);
 
         targets.push({
@@ -1250,7 +1173,7 @@
         gameoverBadge.textContent = `${currentPlayer} · ${getModeLabel(gameMode)}`;
         finalScoreEl.textContent = finalPts.toLocaleString('es-ES');
         finalComboEl.textContent = `x${getMultiplier()} (${maxCombo})`;
-        finalBestLabelEl.textContent = `Récord ${getPlayerObj(currentPlayer).short}`;
+        finalBestLabelEl.textContent = `Récord ${currentPlayer}`;
         finalBestEl.textContent = currentBest.toLocaleString('es-ES');
         newRecordBanner.classList.toggle('show', isNewRecord);
         gameoverOverlay.classList.remove('hidden');
@@ -1315,13 +1238,9 @@
           feverTimer = Math.min(7.5, feverTimer + 0.35);
         }
 
-        if (t.type === 'time') {
-          timeLeft = Math.min(ROUND_DURATION + 15, timeLeft + 3.0);
-        }
-
         const mult = getMultiplier();
         const modeMult = gameMode === 'turbo' ? 1.2 : 1.0;
-        const basePts = (t.type === 'gold' ? 150 : t.type === 'time' ? 80 : 60) * modeMult;
+        const basePts = (t.type === 'gold' ? 150 : 60) * modeMult;
         const gained = Math.round(basePts * mult);
         score += gained;
 
@@ -1329,21 +1248,13 @@
           setPlayerBest(currentPlayer, gameMode, Math.floor(score));
         }
 
-        const color = t.type === 'gold'
-          ? '#ffd60a'
-          : t.type === 'time'
-          ? '#38f28b'
-          : (feverTimer > 0 ? '#ff2a85' : '#00f5d4');
-        sound.playPop(combo, t.type === 'gold', feverTimer > 0, t.type === 'time');
+        const color = t.type === 'gold' ? '#ffd60a' : (feverTimer > 0 ? '#ff2a85' : '#00f5d4');
+        sound.playPop(combo, t.type === 'gold', feverTimer > 0);
         addShake(t.type === 'gold' ? 7 : 3.5, 0.09);
         spawnBurst(t.x, t.y, color, t.type === 'gold' ? 24 : 15, t.type === 'gold' ? 1.25 : 0.95);
 
-        const label = t.type === 'gold'
-          ? `+${gained} ★`
-          : t.type === 'time'
-          ? `+3.0s · +${gained}`
-          : `+${gained}`;
-        spawnPopup(t.x, t.y - 8, label, color, t.type === 'gold' || t.type === 'time' ? 1.18 : 1.0);
+        const label = t.type === 'gold' ? `+${gained} ★` : `+${gained}`;
+        spawnPopup(t.x, t.y - 8, label, color, t.type === 'gold' ? 1.2 : 1.0);
         updateHUD();
       }
 
@@ -1461,7 +1372,7 @@
             if (t.y + t.radius > height - 12) { t.y = height - 12 - t.radius; t.vy = -Math.abs(t.vy); }
 
             if (t.life <= 0) {
-              if ((t.type === 'core' || t.type === 'gold' || t.type === 'time') && combo > 1) {
+              if ((t.type === 'core' || t.type === 'gold') && combo > 1) {
                 combo = Math.max(1, combo - 1);
                 spawnPopup(t.x, t.y, '¡LENTO!', '#a69bc2', 0.85);
               }
@@ -1557,8 +1468,6 @@
           ? 'rgba(255, 59, 48, 0.65)'
           : t.type === 'gold'
           ? 'rgba(255, 214, 10, 0.85)'
-          : t.type === 'time'
-          ? 'rgba(56, 242, 139, 0.85)'
           : 'rgba(0, 245, 212, 0.7)';
         ctx.lineWidth = 3;
         ctx.stroke();
@@ -1597,25 +1506,6 @@
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('★', 0, 1);
-        } else if (t.type === 'time') {
-          const g = ctx.createRadialGradient(-r * 0.25, -r * 0.25, 2, 0, 0, r);
-          g.addColorStop(0, '#c8ffe0');
-          g.addColorStop(0.55, '#38f28b');
-          g.addColorStop(1, '#059669');
-          ctx.fillStyle = g;
-          ctx.shadowColor = '#38f28b';
-          ctx.shadowBlur = 16;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-
-          ctx.fillStyle = '#072417';
-          ctx.font = `900 ${Math.round(r * 0.56)}px 'Segoe UI', system-ui, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('+3s', 0, 1);
         } else {
           const g = ctx.createRadialGradient(-r * 0.25, -r * 0.25, 2, 0, 0, r);
           g.addColorStop(0, '#b8fff6');
