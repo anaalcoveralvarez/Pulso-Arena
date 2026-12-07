@@ -61,7 +61,7 @@
       gap: 6px;
       align-items: center;
       flex-shrink: 0;
-      z-index: 10;
+      z-index: 30;
     }
 
     .hud-box {
@@ -126,6 +126,8 @@
       font-size: 0.82rem;
       font-weight: 900;
       cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -168,28 +170,38 @@
       height: 100%;
       touch-action: none;
       cursor: crosshair;
+      position: relative;
+      z-index: 1;
     }
 
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9, 6, 20, 0.92);
-      backdrop-filter: blur(7px);
+      background: rgba(9, 6, 20, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 16px;
-      z-index: 20;
+      z-index: 25;
       overflow-y: auto;
-      transition: opacity 0.2s ease;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      pointer-events: auto;
     }
 
     .overlay.hidden {
-      display: none;
-      opacity: 0;
-      pointer-events: none;
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .overlay button,
+    .overlay a {
+      touch-action: manipulation;
+      pointer-events: auto;
+      position: relative;
+      z-index: 26;
     }
 
     .badge {
@@ -265,8 +277,8 @@
       border: 2px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -318,7 +330,7 @@
       color: var(--text-muted);
       border-radius: 10px;
       padding: 6px 11px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -365,8 +377,8 @@
       color: #fff;
       border: none;
       border-radius: 14px;
-      padding: 11px 26px;
-      font-size: 0.95rem;
+      padding: 12px 26px;
+      font-size: 0.96rem;
       font-weight: 900;
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -656,8 +668,8 @@
         <span class="hud-label" id="best-label">Récord J1</span>
         <span class="hud-value" id="best-val">0</span>
       </div>
-      <button class="icon-btn" id="switch-player-btn" title="Cambiar jugador" aria-label="Cambiar jugador">👤<span id="hud-slot-badge">J1</span></button>
-      <button class="icon-btn" id="sound-btn" title="Activar / Silenciar sonido" aria-label="Sonido">🔊</button>
+      <button class="icon-btn" type="button" id="switch-player-btn" title="Cambiar jugador" aria-label="Cambiar jugador">👤<span id="hud-slot-badge">J1</span></button>
+      <button class="icon-btn" type="button" id="sound-btn" title="Activar / Silenciar sonido" aria-label="Sonido">🔊</button>
     </div>
 
     <div id="canvas-wrap">
@@ -678,9 +690,9 @@
 
         <div class="section-label">Estilo de partida</div>
         <div class="modes-row">
-          <button class="mode-pill active" data-mode="classic" id="mode-classic">⚡ Clásico (con Bombas)</button>
-          <button class="mode-pill" data-mode="zen" id="mode-zen">🌟 Sin Bombas (Puro Combo)</button>
-          <button class="mode-pill" data-mode="turbo" id="mode-turbo">🔥 Turbo (Más Rápido)</button>
+          <button class="mode-pill active" type="button" data-mode="classic" id="mode-classic">⚡ Clásico (con Bombas)</button>
+          <button class="mode-pill" type="button" data-mode="zen" id="mode-zen">🌟 Sin Bombas (Puro Combo)</button>
+          <button class="mode-pill" type="button" data-mode="turbo" id="mode-turbo">🔥 Turbo (Más Rápido)</button>
         </div>
 
         <div class="rules-grid">
@@ -698,7 +710,7 @@
           </div>
         </div>
 
-        <button class="btn-play" id="start-btn">¡JUGAR COMO JUGADOR 1!</button>
+        <button class="btn-play" type="button" id="start-btn">¡JUGAR COMO JUGADOR 1!</button>
       </div>
 
       <!-- Pantalla de Fin de Partida -->
@@ -738,8 +750,8 @@
         <div class="share-status" id="share-status"></div>
 
         <div class="action-row">
-          <button class="btn-play" id="retry-btn">REINTENTAR</button>
-          <button class="btn-secondary" id="change-player-end-btn">CAMBIAR JUGADOR</button>
+          <button class="btn-play" type="button" id="retry-btn">REINTENTAR</button>
+          <button class="btn-secondary" type="button" id="change-player-end-btn">CAMBIAR JUGADOR</button>
         </div>
       </div>
     </div>
@@ -801,13 +813,21 @@
 
       let lastSummaryText = '';
 
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch { return null; }
+      }
+
+      function safeSetStorage(key, value) {
+        try { window.localStorage.setItem(key, value); } catch {}
+      }
+
       function getPlayerObj(playerId) {
         return PLAYERS.find((p) => p.id === playerId) || PLAYERS[0];
       }
 
       function loadRecords() {
         try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_RECORDS) || '{}');
+          const parsed = JSON.parse(safeGetStorage(STORAGE_KEY_RECORDS) || '{}');
           return typeof parsed === 'object' && parsed !== null ? parsed : {};
         } catch {
           return {};
@@ -815,7 +835,7 @@
       }
 
       let recordsStore = loadRecords();
-      let currentPlayer = localStorage.getItem(STORAGE_KEY_LAST_PLAYER);
+      let currentPlayer = safeGetStorage(STORAGE_KEY_LAST_PLAYER);
       if (!PLAYERS.some((p) => p.id === currentPlayer)) {
         currentPlayer = PLAYERS[0].id;
       }
@@ -839,10 +859,8 @@
       function setPlayerBest(playerId, mode, value) {
         if (!recordsStore[mode]) recordsStore[mode] = {};
         recordsStore[mode][playerId] = Math.floor(value);
-        try {
-          localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(recordsStore));
-          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, playerId);
-        } catch {}
+        safeSetStorage(STORAGE_KEY_RECORDS, JSON.stringify(recordsStore));
+        safeSetStorage(STORAGE_KEY_LAST_PLAYER, playerId);
       }
 
       function buildShareMessage(finalPts, peakCombo, bestPts, isNewRecord) {
@@ -882,15 +900,20 @@
         }
       }
 
-      whatsappShareBtn.addEventListener('click', openWhatsAppShare);
-
       function updateShareControls(finalPts, peakCombo, bestPts, isNewRecord) {
         lastSummaryText = buildShareMessage(finalPts, peakCombo, bestPts, isNewRecord);
         shareStatusEl.textContent = '';
       }
 
       async function copySummaryToClipboard() {
-        if (!lastSummaryText) return;
+        if (!lastSummaryText) {
+          lastSummaryText = buildShareMessage(
+            Math.floor(score),
+            maxCombo,
+            getPlayerBest(currentPlayer, gameMode),
+            newRecordBanner.classList.contains('show')
+          );
+        }
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(lastSummaryText);
@@ -910,13 +933,9 @@
         }
       }
 
-      copyScoreBtn.addEventListener('click', copySummaryToClipboard);
-
       function selectPlayer(playerId) {
         currentPlayer = playerId;
-        try {
-          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, playerId);
-        } catch {}
+        safeSetStorage(STORAGE_KEY_LAST_PLAYER, playerId);
         renderPlayerChips();
         updateHUD();
       }
@@ -943,7 +962,10 @@
           btn.style.setProperty('--slot-color', p.color);
           const rec = getPlayerBest(p.id, gameMode);
           btn.innerHTML = `<span class="slot-dot"></span><span>${p.id}</span><span class="chip-rec">${rec.toLocaleString('es-ES')}</span>`;
-          btn.addEventListener('click', () => selectPlayer(p.id));
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            selectPlayer(p.id);
+          });
           playersGrid.appendChild(btn);
         });
         startBtn.textContent = `¡JUGAR COMO ${currentPlayer.toUpperCase()}!`;
@@ -974,7 +996,8 @@
       }
 
       modeButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
           gameMode = btn.dataset.mode;
           modeButtons.forEach((b) => b.classList.toggle('active', b === btn));
           renderPlayerChips();
@@ -988,13 +1011,15 @@
           this.muted = false;
         }
         init() {
-          if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) this.ctx = new AudioCtx();
-          }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
-          }
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          } catch {}
         }
         toggleMute() {
           this.muted = !this.muted;
@@ -1005,79 +1030,87 @@
           if (this.muted) return;
           this.init();
           if (!this.ctx) return;
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          const baseFreq = isTime ? 640 : (isGold ? 560 : 320);
-          const pitchBoost = Math.min(combo * 24, 520) + (isFever ? 140 : 0);
-          osc.type = (isGold || isTime) ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(baseFreq + pitchBoost, now);
-          osc.frequency.exponentialRampToValueAtTime((baseFreq + pitchBoost) * 1.55, now + 0.09);
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const baseFreq = isTime ? 640 : (isGold ? 560 : 320);
+            const pitchBoost = Math.min(combo * 24, 520) + (isFever ? 140 : 0);
+            osc.type = (isGold || isTime) ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(baseFreq + pitchBoost, now);
+            osc.frequency.exponentialRampToValueAtTime((baseFreq + pitchBoost) * 1.55, now + 0.09);
 
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
 
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.12);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } catch {}
         }
         playBomb() {
           if (this.muted) return;
           this.init();
           if (!this.ctx) return;
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(175, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.28);
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(175, now);
+            osc.frequency.exponentialRampToValueAtTime(42, now + 0.28);
 
-          gain.gain.setValueAtTime(0.24, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            gain.gain.setValueAtTime(0.24, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
 
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.31);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.31);
+          } catch {}
         }
         playFever() {
           if (this.muted) return;
           this.init();
           if (!this.ctx) return;
-          const notes = [440, 554.37, 659.25, 880];
-          notes.forEach((freq, idx) => {
-            const now = this.ctx.currentTime + idx * 0.055;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.15, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.15);
-          });
+          try {
+            const notes = [440, 554.37, 659.25, 880];
+            notes.forEach((freq, idx) => {
+              const now = this.ctx.currentTime + idx * 0.055;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.15, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.15);
+            });
+          } catch {}
         }
         playGameOver() {
           if (this.muted) return;
           this.init();
           if (!this.ctx) return;
-          const notes = [392, 349.23, 311.13, 261.63];
-          notes.forEach((freq, idx) => {
-            const now = this.ctx.currentTime + idx * 0.11;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.16, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.24);
-          });
+          try {
+            const notes = [392, 349.23, 311.13, 261.63];
+            notes.forEach((freq, idx) => {
+              const now = this.ctx.currentTime + idx * 0.11;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.16, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.24);
+            });
+          } catch {}
         }
       }
 
@@ -1247,7 +1280,7 @@
       }
 
       function startGame() {
-        try { sound.init(); } catch {}
+        sound.init();
         startOverlay.scrollTop = 0;
         gameoverOverlay.scrollTop = 0;
         state = 'playing';
@@ -1396,6 +1429,7 @@
       }
 
       canvas.addEventListener('pointerdown', (e) => {
+        if (state !== 'playing') return;
         const rect = canvas.getBoundingClientRect();
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
@@ -1450,11 +1484,34 @@
         keysPressed.delete(e.code);
       });
 
-      switchPlayerBtn.addEventListener('click', openPlayerMenu);
-      changePlayerEndBtn.addEventListener('click', openPlayerMenu);
-      soundBtn.addEventListener('click', () => sound.toggleMute());
-      startBtn.addEventListener('click', startGame);
-      retryBtn.addEventListener('click', startGame);
+      switchPlayerBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openPlayerMenu();
+      });
+      changePlayerEndBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openPlayerMenu();
+      });
+      soundBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        sound.toggleMute();
+      });
+      startBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        startGame();
+      });
+      retryBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        startGame();
+      });
+      whatsappShareBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openWhatsAppShare();
+      });
+      copyScoreBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        copySummaryToClipboard();
+      });
 
       function update(dt) {
         const moveSpeed = 520;
