@@ -187,6 +187,7 @@
     }
 
     .overlay.hidden {
+      display: none;
       opacity: 0;
       pointer-events: none;
     }
@@ -607,7 +608,31 @@
     @media (max-width: 600px) {
       .rules-grid {
         grid-template-columns: 1fr;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      .overlay {
+        justify-content: flex-start;
+        padding: 12px 14px;
+      }
+      .ranking-box {
+        padding: 7px 11px;
+        margin-bottom: 8px;
+      }
+      .rank-row {
+        padding: 3px 7px;
+        font-size: 0.74rem;
+      }
+      .stats-summary {
         gap: 6px;
+        margin: 4px 0 8px;
+      }
+      .stat-pill {
+        padding: 5px 10px;
+        min-width: 84px;
+      }
+      .stat-pill strong {
+        font-size: 1rem;
       }
     }
   </style>
@@ -706,7 +731,7 @@
         </div>
 
         <div class="action-row" style="margin-bottom: 8px;">
-          <a class="btn-whatsapp" id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <button class="btn-whatsapp" type="button" id="whatsapp-share-btn">💬 WhatsApp</button>
           <button class="btn-secondary" type="button" id="copy-score-btn">📋 Copiar marcador</button>
         </div>
 
@@ -738,7 +763,6 @@
       const ROUND_DURATION = 60.0;
       const GAME_URL = 'https://anaalcoveralvarez.github.io/Pulso-Arena/';
 
-      // Elementos DOM
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
       const canvasWrap = document.getElementById('canvas-wrap');
@@ -795,7 +819,7 @@
       if (!PLAYERS.some((p) => p.id === currentPlayer)) {
         currentPlayer = PLAYERS[0].id;
       }
-      let gameMode = 'classic'; // 'classic' | 'zen' | 'turbo'
+      let gameMode = 'classic';
 
       function getModeLabel(mode) {
         if (mode === 'zen') return 'Sin Bombas';
@@ -837,9 +861,31 @@
 ');
       }
 
+      function openWhatsAppShare() {
+        if (!lastSummaryText) {
+          lastSummaryText = buildShareMessage(
+            Math.floor(score),
+            maxCombo,
+            getPlayerBest(currentPlayer, gameMode),
+            newRecordBanner.classList.contains('show')
+          );
+        }
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(lastSummaryText)}`;
+        try {
+          const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+          if (!opened) {
+            window.location.href = waUrl;
+          }
+          shareStatusEl.textContent = 'Abriendo WhatsApp...';
+        } catch {
+          window.location.href = waUrl;
+        }
+      }
+
+      whatsappShareBtn.addEventListener('click', openWhatsAppShare);
+
       function updateShareControls(finalPts, peakCombo, bestPts, isNewRecord) {
         lastSummaryText = buildShareMessage(finalPts, peakCombo, bestPts, isNewRecord);
-        whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(lastSummaryText)}`;
         shareStatusEl.textContent = '';
       }
 
@@ -1041,7 +1087,7 @@
       let height = 560;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      let state = 'menu'; // 'menu' | 'playing' | 'gameover'
+      let state = 'menu';
       let score = 0;
       let combo = 1;
       let maxCombo = 1;
@@ -1201,7 +1247,9 @@
       }
 
       function startGame() {
-        sound.init();
+        try { sound.init(); } catch {}
+        startOverlay.scrollTop = 0;
+        gameoverOverlay.scrollTop = 0;
         state = 'playing';
         score = 0;
         combo = 1;
