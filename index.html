@@ -29,7 +29,7 @@
 
     html, body {
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       background: radial-gradient(circle at 50% 20%, #1d103e 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
@@ -41,35 +41,34 @@
 
     #game-shell {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       max-width: 1140px;
       max-height: 860px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 8px;
-      gap: 6px;
+      justify-content: center;
+      padding: 10px;
     }
 
     #hud {
       width: 100%;
       max-width: 900px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr) auto auto;
+      gap: 8px;
       align-items: center;
-      flex-shrink: 0;
+      margin-bottom: 8px;
       z-index: 10;
     }
 
     .hud-box {
-      background: rgba(20, 13, 41, 0.9);
-      border: 1.5px solid rgba(155, 93, 229, 0.45);
-      border-radius: 10px;
-      padding: 5px 8px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(155, 93, 229, 0.12);
+      background: rgba(20, 13, 41, 0.88);
+      border: 2px solid rgba(155, 93, 229, 0.45);
+      border-radius: 12px;
+      padding: 6px 11px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(155, 93, 229, 0.12);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -77,9 +76,9 @@
     }
 
     .hud-label {
-      font-size: 0.56rem;
+      font-size: 0.62rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: var(--text-muted);
       line-height: 1.1;
@@ -89,10 +88,10 @@
     }
 
     .hud-value {
-      font-size: 0.98rem;
+      font-size: 1.18rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.4px;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -106,34 +105,33 @@
 
     .hud-box.fever-active {
       border-color: var(--neon-yellow) !important;
-      box-shadow: 0 0 18px rgba(255, 214, 10, 0.55), inset 0 0 12px rgba(255, 42, 133, 0.35);
+      box-shadow: 0 0 20px rgba(255, 214, 10, 0.55), inset 0 0 14px rgba(255, 42, 133, 0.35);
       animation: pulseHud 0.45s infinite alternate;
     }
 
     @keyframes pulseHud {
       from { transform: scale(1); }
-      to   { transform: scale(1.02); }
+      to   { transform: scale(1.03); }
     }
 
     .icon-btn {
-      background: rgba(20, 13, 41, 0.92);
-      border: 1.5px solid rgba(0, 245, 212, 0.5);
+      background: rgba(20, 13, 41, 0.9);
+      border: 2px solid rgba(0, 245, 212, 0.5);
       color: var(--neon-cyan);
-      border-radius: 10px;
-      width: 38px;
-      height: 38px;
-      font-size: 1rem;
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .icon-btn:hover {
       background: rgba(0, 245, 212, 0.14);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.35);
     }
 
     .icon-btn:active {
@@ -144,19 +142,19 @@
       position: relative;
       width: 100%;
       max-width: 900px;
-      flex: 1 1 auto;
-      min-height: 220px;
-      border-radius: 16px;
+      flex: 1;
+      min-height: 330px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 2.5px solid rgba(0, 245, 212, 0.45);
-      box-shadow: 0 0 30px rgba(155, 93, 229, 0.28), 0 12px 32px rgba(0, 0, 0, 0.75);
+      border: 3px solid rgba(0, 245, 212, 0.45);
+      box-shadow: 0 0 35px rgba(155, 93, 229, 0.3), 0 18px 45px rgba(0, 0, 0, 0.75);
       background: #0b0718;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     #canvas-wrap.fever-mode {
       border-color: var(--neon-yellow);
-      box-shadow: 0 0 40px rgba(255, 214, 10, 0.55), 0 0 22px rgba(255, 42, 133, 0.45);
+      box-shadow: 0 0 45px rgba(255, 214, 10, 0.55), 0 0 25px rgba(255, 42, 133, 0.45);
     }
 
     canvas {
@@ -170,14 +168,14 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9, 6, 20, 0.92);
+      background: rgba(9, 6, 20, 0.9);
       backdrop-filter: blur(7px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 18px;
       z-index: 20;
       overflow-y: auto;
       transition: opacity 0.2s ease;
@@ -203,9 +201,9 @@
     }
 
     h1.title {
-      font-size: clamp(1.8rem, 5vw, 3.1rem);
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
       font-weight: 950;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.8px;
       line-height: 1.02;
       text-transform: uppercase;
       background: linear-gradient(90deg, var(--neon-cyan), var(--neon-yellow), var(--neon-pink));
@@ -218,26 +216,26 @@
 
     .subtitle {
       color: var(--text-muted);
-      font-size: clamp(0.8rem, 1.9vw, 0.95rem);
+      font-size: clamp(0.82rem, 1.9vw, 0.96rem);
       max-width: 580px;
       margin-bottom: 12px;
       line-height: 1.38;
     }
 
     .section-label {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.1px;
+      letter-spacing: 1.2px;
       color: var(--neon-cyan);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .players-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       max-width: 680px;
       margin-bottom: 12px;
     }
@@ -247,8 +245,8 @@
       border: 2px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -270,7 +268,7 @@
     }
 
     .player-chip .chip-rec {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--neon-cyan);
       background: rgba(9, 6, 20, 0.65);
       padding: 2px 7px;
@@ -281,8 +279,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .mode-pill {
@@ -290,8 +288,8 @@
       border: 1.5px solid rgba(155, 93, 229, 0.45);
       color: var(--text-muted);
       border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.74rem;
+      padding: 6px 12px;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -318,7 +316,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.1);
       border-radius: 11px;
       padding: 8px 10px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       line-height: 1.3;
     }
 
@@ -330,21 +328,21 @@
 
     .rule-desc {
       color: var(--text-muted);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
     }
 
     .btn-play {
       background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
       color: #fff;
       border: none;
-      border-radius: 14px;
-      padding: 11px 26px;
-      font-size: 0.95rem;
+      border-radius: 15px;
+      padding: 13px 34px;
+      font-size: 1.05rem;
       font-weight: 900;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(255, 42, 133, 0.5), 0 6px 0 #5b186a;
+      box-shadow: 0 0 24px rgba(255, 42, 133, 0.5), 0 7px 0 #5b186a;
       transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
     }
 
@@ -362,68 +360,24 @@
       background: rgba(25, 16, 52, 0.95);
       color: var(--neon-cyan);
       border: 2px solid rgba(0, 245, 212, 0.5);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 0.78rem;
+      border-radius: 13px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       cursor: pointer;
       transition: all 0.14s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
 
     .btn-secondary:hover {
       background: rgba(0, 245, 212, 0.14);
     }
 
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 15px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.4), 0 4px 0 #14532d;
-      transition: transform 0.1s ease, filter 0.15s ease;
-    }
-
-    .btn-whatsapp:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-whatsapp:active {
-      transform: translateY(3px);
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.35), 0 2px 0 #14532d;
-    }
-
-    .share-status {
-      min-height: 18px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--neon-green);
-      margin-top: 6px;
-      margin-bottom: 4px;
-    }
-
     .stats-summary {
       display: flex;
       gap: 10px;
-      margin: 6px 0 10px;
+      margin: 10px 0 14px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -431,22 +385,22 @@
     .stat-pill {
       background: rgba(25, 16, 52, 0.92);
       border: 2px solid rgba(155, 93, 229, 0.4);
-      border-radius: 12px;
-      padding: 7px 13px;
-      min-width: 100px;
+      border-radius: 13px;
+      padding: 8px 15px;
+      min-width: 115px;
     }
 
     .stat-pill span {
       display: block;
-      font-size: 0.62rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 1px;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .stat-pill strong {
-      font-size: 1.15rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: var(--neon-cyan);
     }
@@ -457,18 +411,18 @@
       background: rgba(20, 13, 41, 0.92);
       border: 1.5px solid rgba(155, 93, 229, 0.45);
       border-radius: 14px;
-      padding: 9px 14px;
-      margin-bottom: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
     .ranking-title {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: var(--neon-yellow);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -478,12 +432,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
       background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .rank-row:last-child {
@@ -510,10 +464,10 @@
       background: linear-gradient(90deg, var(--neon-yellow), var(--neon-pink));
       color: #090614;
       font-weight: 900;
-      font-size: 0.74rem;
-      letter-spacing: 1.1px;
+      font-size: 0.76rem;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 999px;
       margin-bottom: 6px;
       box-shadow: 0 0 20px rgba(255, 214, 10, 0.7);
@@ -525,59 +479,27 @@
 
     .action-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
     }
 
     .footer-hint {
-      flex-shrink: 0;
-      font-size: 0.66rem;
-      line-height: 1.25;
+      margin-top: 6px;
+      font-size: 0.7rem;
       color: var(--text-muted);
       text-align: center;
-      padding: 0 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
     }
 
-    @media (min-width: 721px) {
-      #game-shell {
-        padding: 10px;
-        gap: 8px;
-      }
+    @media (max-width: 720px) {
       #hud {
-        gap: 8px;
-      }
-      .hud-box {
-        padding: 6px 11px;
-        border-radius: 12px;
-        border-width: 2px;
-      }
-      .hud-label {
-        font-size: 0.62rem;
-        letter-spacing: 1.1px;
+        grid-template-columns: repeat(2, 1fr) auto auto;
+        gap: 6px;
       }
       .hud-value {
-        font-size: 1.18rem;
+        font-size: 1rem;
       }
-      .icon-btn {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        border-width: 2px;
-        font-size: 1.1rem;
-      }
-      .footer-hint {
-        font-size: 0.7rem;
-        white-space: normal;
-      }
-    }
-
-    @media (max-width: 600px) {
       .rules-grid {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -676,13 +598,6 @@
           <div id="ranking-list"></div>
         </div>
 
-        <div class="action-row" style="margin-bottom: 8px;">
-          <a class="btn-whatsapp" id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <button class="btn-secondary" type="button" id="copy-score-btn">📋 Copiar marcador</button>
-        </div>
-
-        <div class="share-status" id="share-status"></div>
-
         <div class="action-row">
           <button class="btn-play" id="retry-btn">REINTENTAR</button>
           <button class="btn-secondary" id="change-player-end-btn">CAMBIAR JUGADOR</button>
@@ -691,7 +606,7 @@
     </div>
 
     <div class="footer-hint">
-      Toca los objetivos · Récord por hermano en este móvil · <strong>R</strong> reinicia
+      Toca o haz clic en los objetivos · Cada hermano mantiene su marca guardada en este móvil · Pulsa <strong>R</strong> para reiniciar
     </div>
   </div>
 
@@ -701,7 +616,6 @@
       const STORAGE_KEY_RECORDS = 'pulso_arena_hermanos_v1';
       const STORAGE_KEY_LAST_PLAYER = 'pulso_arena_ultimo_jugador_v1';
       const ROUND_DURATION = 60.0;
-      const GAME_URL = 'https://anaalcoveralvarez.github.io/Pulso-Arena/';
 
       // Elementos DOM
       const canvas = document.getElementById('game-canvas');
@@ -726,9 +640,6 @@
       const startBtn = document.getElementById('start-btn');
       const retryBtn = document.getElementById('retry-btn');
       const changePlayerEndBtn = document.getElementById('change-player-end-btn');
-      const whatsappShareBtn = document.getElementById('whatsapp-share-btn');
-      const copyScoreBtn = document.getElementById('copy-score-btn');
-      const shareStatusEl = document.getElementById('share-status');
       const newRecordBanner = document.getElementById('new-record-banner');
       const gameoverBadge = document.getElementById('gameover-badge');
       const finalScoreEl = document.getElementById('final-score');
@@ -737,8 +648,6 @@
       const finalBestEl = document.getElementById('final-best');
       const rankingListEl = document.getElementById('ranking-list');
       const rankingModeTagEl = document.getElementById('ranking-mode-tag');
-
-      let lastSummaryText = '';
 
       function loadRecords() {
         try {
@@ -775,51 +684,6 @@
           localStorage.setItem(STORAGE_KEY_LAST_PLAYER, player);
         } catch {}
       }
-
-      function buildShareMessage(finalPts, peakCombo, bestPts, isNewRecord) {
-        const modeName = getModeLabel(gameMode);
-        const recordLine = isNewRecord
-          ? `¡NUEVO RÉCORD en este móvil: ${bestPts.toLocaleString('es-ES')} pts!`
-          : `Récord en este móvil: ${bestPts.toLocaleString('es-ES')} pts`;
-
-        return [
-          `⚡ PULSO ARENA (${modeName})`,
-          `Jugador: ${currentPlayer}`,
-          `Puntos: ${finalPts.toLocaleString('es-ES')} · Combo máx.: x${peakCombo}`,
-          recordLine,
-          `¿Quién supera esto? 👉 ${GAME_URL}`
-        ].join('
-');
-      }
-
-      function updateShareControls(finalPts, peakCombo, bestPts, isNewRecord) {
-        lastSummaryText = buildShareMessage(finalPts, peakCombo, bestPts, isNewRecord);
-        whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(lastSummaryText)}`;
-        shareStatusEl.textContent = '';
-      }
-
-      async function copySummaryToClipboard() {
-        if (!lastSummaryText) return;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(lastSummaryText);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = lastSummaryText;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          shareStatusEl.textContent = '¡Marcador copiado! Listo para pegar en WhatsApp.';
-        } catch {
-          shareStatusEl.textContent = 'No se pudo copiar automáticamente.';
-        }
-      }
-
-      copyScoreBtn.addEventListener('click', copySummaryToClipboard);
 
       function selectPlayer(name) {
         currentPlayer = name;
@@ -996,8 +860,8 @@
 
       function resizeCanvas() {
         const rect = canvasWrap.getBoundingClientRect();
-        width = Math.max(260, Math.floor(rect.width));
-        height = Math.max(220, Math.floor(rect.height));
+        width = Math.max(320, Math.floor(rect.width));
+        height = Math.max(260, Math.floor(rect.height));
         dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         canvas.width = Math.floor(width * dpr);
@@ -1014,9 +878,6 @@
       }
 
       window.addEventListener('resize', resizeCanvas);
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', resizeCanvas);
-      }
       resizeCanvas();
 
       function getMultiplier() {
@@ -1084,9 +945,9 @@
       function createTarget() {
         const elapsedRatio = 1 - timeLeft / ROUND_DURATION;
         const speedBoost = gameMode === 'turbo' ? 1.35 : 1.0;
-        const margin = 46;
-        const x = margin + Math.random() * Math.max(30, width - margin * 2);
-        const y = margin + Math.random() * Math.max(30, height - margin * 2);
+        const margin = 52;
+        const x = margin + Math.random() * Math.max(40, width - margin * 2);
+        const y = margin + Math.random() * Math.max(40, height - margin * 2);
 
         const roll = Math.random();
         let type = 'core';
@@ -1101,8 +962,8 @@
           type = 'gold';
         }
 
-        const baseRadius = type === 'gold' ? 23 : type === 'bomb' ? 26 : 29;
-        const radius = Math.max(19, baseRadius - elapsedRatio * 4);
+        const baseRadius = type === 'gold' ? 24 : type === 'bomb' ? 27 : 30;
+        const radius = Math.max(20, baseRadius - elapsedRatio * 5);
         const speed = ((type === 'gold' ? 145 : 70) + elapsedRatio * 120) * speedBoost;
         const angle = Math.random() * Math.PI * 2;
 
@@ -1168,7 +1029,6 @@
         updateHUD();
         renderPlayerChips();
         renderRanking();
-        updateShareControls(finalPts, maxCombo, currentBest, isNewRecord);
 
         gameoverBadge.textContent = `${currentPlayer} · ${getModeLabel(gameMode)}`;
         finalScoreEl.textContent = finalPts.toLocaleString('es-ES');
