@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PULSO ARENA — Edición Clan de 5</title>
+  <title>PULSO ARENA</title>
   <style>
     :root {
       --bg-dark: #090614;
-      --bg-panel: #140d29;
       --neon-cyan: #00f5d4;
       --neon-pink: #ff2a85;
       --neon-yellow: #ffd60a;
       --neon-purple: #9b5de5;
-      --neon-green: #38f28b;
       --neon-red: #ff3b30;
       --text-main: #ffffff;
       --text-muted: #a69bc2;
@@ -56,7 +54,7 @@
       width: 100%;
       max-width: 900px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr) auto auto;
+      grid-template-columns: repeat(4, 1fr) auto;
       gap: 8px;
       align-items: center;
       margin-bottom: 8px;
@@ -217,62 +215,9 @@
     .subtitle {
       color: var(--text-muted);
       font-size: clamp(0.82rem, 1.9vw, 0.96rem);
-      max-width: 580px;
-      margin-bottom: 12px;
+      max-width: 560px;
+      margin-bottom: 14px;
       line-height: 1.38;
-    }
-
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--neon-cyan);
-      margin-bottom: 7px;
-    }
-
-    .players-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      max-width: 680px;
-      margin-bottom: 12px;
-    }
-
-    .player-chip {
-      background: rgba(25, 16, 52, 0.92);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .player-chip:hover {
-      transform: translateY(-1px);
-      border-color: var(--neon-cyan);
-    }
-
-    .player-chip.active {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(155, 93, 229, 0.28));
-      border-color: var(--neon-yellow);
-      box-shadow: 0 0 16px rgba(255, 214, 10, 0.4);
-      color: var(--neon-yellow);
-    }
-
-    .player-chip .chip-rec {
-      font-size: 0.72rem;
-      color: var(--neon-cyan);
-      background: rgba(9, 6, 20, 0.65);
-      padding: 2px 7px;
-      border-radius: 999px;
     }
 
     .modes-row {
@@ -308,7 +253,7 @@
       gap: 8px;
       max-width: 640px;
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .rule-card {
@@ -356,28 +301,10 @@
       box-shadow: 0 0 16px rgba(255, 42, 133, 0.4), 0 3px 0 #5b186a;
     }
 
-    .btn-secondary {
-      background: rgba(25, 16, 52, 0.95);
-      color: var(--neon-cyan);
-      border: 2px solid rgba(0, 245, 212, 0.5);
-      border-radius: 13px;
-      padding: 10px 18px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(0, 245, 212, 0.14);
-    }
-
     .stats-summary {
       display: flex;
       gap: 10px;
-      margin: 10px 0 14px;
+      margin: 12px 0 18px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -386,8 +313,8 @@
       background: rgba(25, 16, 52, 0.92);
       border: 2px solid rgba(155, 93, 229, 0.4);
       border-radius: 13px;
-      padding: 8px 15px;
-      min-width: 115px;
+      padding: 8px 16px;
+      min-width: 120px;
     }
 
     .stat-pill span {
@@ -403,60 +330,6 @@
       font-size: 1.3rem;
       font-weight: 900;
       color: var(--neon-cyan);
-    }
-
-    .ranking-box {
-      width: 100%;
-      max-width: 480px;
-      background: rgba(20, 13, 41, 0.92);
-      border: 1.5px solid rgba(155, 93, 229, 0.45);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .ranking-title {
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      color: var(--neon-yellow);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .rank-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 4px;
-    }
-
-    .rank-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .rank-row.current-player {
-      background: rgba(0, 245, 212, 0.14);
-      border: 1px solid rgba(0, 245, 212, 0.45);
-    }
-
-    .rank-pos {
-      width: 24px;
-      color: var(--neon-yellow);
-    }
-
-    .rank-pts {
-      color: var(--neon-cyan);
-      font-variant-numeric: tabular-nums;
     }
 
     .new-record-banner {
@@ -477,14 +350,6 @@
       display: inline-block;
     }
 
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-    }
-
     .footer-hint {
       margin-top: 6px;
       font-size: 0.7rem;
@@ -494,7 +359,7 @@
 
     @media (max-width: 720px) {
       #hud {
-        grid-template-columns: repeat(2, 1fr) auto auto;
+        grid-template-columns: repeat(2, 1fr) auto;
         gap: 6px;
       }
       .hud-value {
@@ -511,7 +376,7 @@
   <div id="game-shell">
     <div id="hud">
       <div class="hud-box">
-        <span class="hud-label" id="score-label">Puntos · Jorge</span>
+        <span class="hud-label">Puntos</span>
         <span class="hud-value" id="score-val">0</span>
       </div>
       <div class="hud-box" id="combo-box">
@@ -523,10 +388,9 @@
         <span class="hud-value" id="time-val">60.0s</span>
       </div>
       <div class="hud-box">
-        <span class="hud-label" id="best-label">Récord Jorge</span>
+        <span class="hud-label">Récord</span>
         <span class="hud-value" id="best-val">0</span>
       </div>
-      <button class="icon-btn" id="switch-player-btn" title="Cambiar jugador" aria-label="Cambiar jugador">👤</button>
       <button class="icon-btn" id="sound-btn" title="Activar / Silenciar sonido" aria-label="Sonido">🔊</button>
     </div>
 
@@ -535,16 +399,12 @@
 
       <!-- Pantalla de Inicio -->
       <div class="overlay" id="start-overlay">
-        <div class="badge">Edición Clan de 5 · 60s</div>
+        <div class="badge">1 Jugador · 60 Segundos</div>
         <h1 class="title">PULSO ARENA</h1>
         <p class="subtitle">
-          Cada móvil guarda su propio récord por hermano en el navegador. Elige quién juega hoy, activa el modo <strong>FIEBRE</strong> y rompe la marca del clan.
+          Toca los núcleos antes de que desaparezcan, sube tu combo para activar el modo <strong>FIEBRE x3</strong> y supera tu récord personal.
         </p>
 
-        <div class="section-label">¿Quién está jugando en este móvil?</div>
-        <div class="players-grid" id="players-grid"></div>
-
-        <div class="section-label">Estilo de partida</div>
         <div class="modes-row">
           <button class="mode-pill active" data-mode="classic" id="mode-classic">⚡ Clásico (con Bombas)</button>
           <button class="mode-pill" data-mode="zen" id="mode-zen">🌟 Sin Bombas (Puro Combo)</button>
@@ -566,12 +426,12 @@
           </div>
         </div>
 
-        <button class="btn-play" id="start-btn">¡JUGAR COMO JORGE!</button>
+        <button class="btn-play" id="start-btn">¡JUGAR!</button>
       </div>
 
       <!-- Pantalla de Fin de Partida -->
       <div class="overlay hidden" id="gameover-overlay">
-        <div class="new-record-banner" id="new-record-banner">🏆 ¡Nuevo Récord en este Móvil!</div>
+        <div class="new-record-banner" id="new-record-banner">🏆 ¡Nuevo Récord!</div>
         <div class="badge" id="gameover-badge">Tiempo Agotado</div>
         <h1 class="title">¡FIN DE RONDA!</h1>
 
@@ -585,69 +445,47 @@
             <strong id="final-combo" style="color: var(--neon-yellow);">x1</strong>
           </div>
           <div class="stat-pill">
-            <span id="final-best-label">Récord</span>
+            <span>Récord</span>
             <strong id="final-best" style="color: var(--neon-purple);">0</strong>
           </div>
         </div>
 
-        <div class="ranking-box">
-          <div class="ranking-title">
-            <span>🏅 Tabla en este dispositivo</span>
-            <span id="ranking-mode-tag" style="color: var(--neon-cyan);">Clásico</span>
-          </div>
-          <div id="ranking-list"></div>
-        </div>
-
-        <div class="action-row">
-          <button class="btn-play" id="retry-btn">REINTENTAR</button>
-          <button class="btn-secondary" id="change-player-end-btn">CAMBIAR JUGADOR</button>
-        </div>
+        <button class="btn-play" id="retry-btn">REINTENTAR</button>
       </div>
     </div>
 
     <div class="footer-hint">
-      Toca o haz clic en los objetivos · Cada hermano mantiene su marca guardada en este móvil · Pulsa <strong>R</strong> para reiniciar
+      Toca o haz clic en los objetivos · Pulsa <strong>R</strong> para reiniciar
     </div>
   </div>
 
   <script>
     (() => {
-      const BROTHERS = ['Jorge', 'Alberto', 'Miguel Ángel', 'Elena', 'Ana'];
-      const STORAGE_KEY_RECORDS = 'pulso_arena_hermanos_v1';
-      const STORAGE_KEY_LAST_PLAYER = 'pulso_arena_ultimo_jugador_v1';
+      const STORAGE_KEY_RECORDS = 'pulso_arena_solo_v1';
       const ROUND_DURATION = 60.0;
 
-      // Elementos DOM
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
       const canvasWrap = document.getElementById('canvas-wrap');
 
-      const scoreLabelEl = document.getElementById('score-label');
       const scoreEl = document.getElementById('score-val');
       const comboEl = document.getElementById('combo-val');
       const comboBox = document.getElementById('combo-box');
       const timeEl = document.getElementById('time-val');
-      const bestLabelEl = document.getElementById('best-label');
       const bestEl = document.getElementById('best-val');
 
-      const switchPlayerBtn = document.getElementById('switch-player-btn');
       const soundBtn = document.getElementById('sound-btn');
-      const playersGrid = document.getElementById('players-grid');
       const modeButtons = Array.from(document.querySelectorAll('.mode-pill'));
 
       const startOverlay = document.getElementById('start-overlay');
       const gameoverOverlay = document.getElementById('gameover-overlay');
       const startBtn = document.getElementById('start-btn');
       const retryBtn = document.getElementById('retry-btn');
-      const changePlayerEndBtn = document.getElementById('change-player-end-btn');
       const newRecordBanner = document.getElementById('new-record-banner');
       const gameoverBadge = document.getElementById('gameover-badge');
       const finalScoreEl = document.getElementById('final-score');
       const finalComboEl = document.getElementById('final-combo');
-      const finalBestLabelEl = document.getElementById('final-best-label');
       const finalBestEl = document.getElementById('final-best');
-      const rankingListEl = document.getElementById('ranking-list');
-      const rankingModeTagEl = document.getElementById('ranking-mode-tag');
 
       function loadRecords() {
         try {
@@ -659,10 +497,6 @@
       }
 
       let recordsStore = loadRecords();
-      let currentPlayer = localStorage.getItem(STORAGE_KEY_LAST_PLAYER);
-      if (!BROTHERS.includes(currentPlayer)) {
-        currentPlayer = BROTHERS[0];
-      }
       let gameMode = 'classic'; // 'classic' | 'zen' | 'turbo'
 
       function getModeLabel(mode) {
@@ -671,67 +505,21 @@
         return 'Clásico';
       }
 
-      function getPlayerBest(player, mode = gameMode) {
-        if (!recordsStore[mode]) return 0;
-        return Number(recordsStore[mode][player] || 0);
+      function getBest(mode = gameMode) {
+        return Number(recordsStore[mode] || 0);
       }
 
-      function setPlayerBest(player, mode, value) {
-        if (!recordsStore[mode]) recordsStore[mode] = {};
-        recordsStore[mode][player] = Math.floor(value);
+      function setBest(mode, value) {
+        recordsStore[mode] = Math.floor(value);
         try {
           localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(recordsStore));
-          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, player);
         } catch {}
-      }
-
-      function selectPlayer(name) {
-        currentPlayer = name;
-        try {
-          localStorage.setItem(STORAGE_KEY_LAST_PLAYER, name);
-        } catch {}
-        renderPlayerChips();
-        updateHUD();
-      }
-
-      function renderPlayerChips() {
-        playersGrid.innerHTML = '';
-        BROTHERS.forEach((name) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'player-chip' + (name === currentPlayer ? ' active' : '');
-          const rec = getPlayerBest(name, gameMode);
-          btn.innerHTML = `<span>${name}</span><span class="chip-rec">${rec.toLocaleString('es-ES')}</span>`;
-          btn.addEventListener('click', () => selectPlayer(name));
-          playersGrid.appendChild(btn);
-        });
-        startBtn.textContent = `¡JUGAR COMO ${currentPlayer.toUpperCase()}!`;
-      }
-
-      function renderRanking() {
-        rankingModeTagEl.textContent = getModeLabel(gameMode);
-        const sorted = BROTHERS
-          .map((name) => ({ name, pts: getPlayerBest(name, gameMode) }))
-          .sort((a, b) => b.pts - a.pts);
-
-        const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
-        rankingListEl.innerHTML = '';
-        sorted.forEach((entry, idx) => {
-          const row = document.createElement('div');
-          row.className = 'rank-row' + (entry.name === currentPlayer ? ' current-player' : '');
-          row.innerHTML = `
-            <div><span class="rank-pos">${medals[idx] || (idx + 1 + '.')}</span><span>${entry.name}</span></div>
-            <span class="rank-pts">${entry.pts.toLocaleString('es-ES')} pts</span>
-          `;
-          rankingListEl.appendChild(row);
-        });
       }
 
       modeButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           gameMode = btn.dataset.mode;
           modeButtons.forEach((b) => b.classList.toggle('active', b === btn));
-          renderPlayerChips();
           updateHUD();
         });
       });
@@ -886,9 +674,7 @@
       }
 
       function updateHUD() {
-        const best = getPlayerBest(currentPlayer, gameMode);
-        scoreLabelEl.textContent = `Puntos · ${currentPlayer}`;
-        bestLabelEl.textContent = `Récord ${currentPlayer}`;
+        const best = getBest(gameMode);
         scoreEl.textContent = Math.floor(score).toLocaleString('es-ES');
         comboEl.textContent = `x${getMultiplier()} (${combo})`;
         timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
@@ -1017,33 +803,23 @@
         comboBox.classList.remove('fever-active');
         sound.playGameOver();
 
-        const prevBest = getPlayerBest(currentPlayer, gameMode);
+        const prevBest = getBest(gameMode);
         const finalPts = Math.floor(score);
         let isNewRecord = false;
         if (finalPts > prevBest) {
-          setPlayerBest(currentPlayer, gameMode, finalPts);
+          setBest(gameMode, finalPts);
           isNewRecord = true;
         }
 
-        const currentBest = getPlayerBest(currentPlayer, gameMode);
+        const currentBest = getBest(gameMode);
         updateHUD();
-        renderPlayerChips();
-        renderRanking();
 
-        gameoverBadge.textContent = `${currentPlayer} · ${getModeLabel(gameMode)}`;
+        gameoverBadge.textContent = `Modo ${getModeLabel(gameMode)}`;
         finalScoreEl.textContent = finalPts.toLocaleString('es-ES');
         finalComboEl.textContent = `x${getMultiplier()} (${maxCombo})`;
-        finalBestLabelEl.textContent = `Récord ${currentPlayer}`;
         finalBestEl.textContent = currentBest.toLocaleString('es-ES');
         newRecordBanner.classList.toggle('show', isNewRecord);
         gameoverOverlay.classList.remove('hidden');
-      }
-
-      function openPlayerMenu() {
-        state = 'menu';
-        gameoverOverlay.classList.add('hidden');
-        renderPlayerChips();
-        startOverlay.classList.remove('hidden');
       }
 
       function handleHitAt(px, py) {
@@ -1104,8 +880,8 @@
         const gained = Math.round(basePts * mult);
         score += gained;
 
-        if (Math.floor(score) > getPlayerBest(currentPlayer, gameMode)) {
-          setPlayerBest(currentPlayer, gameMode, Math.floor(score));
+        if (Math.floor(score) > getBest(gameMode)) {
+          setBest(gameMode, Math.floor(score));
         }
 
         const color = t.type === 'gold' ? '#ffd60a' : (feverTimer > 0 ? '#ff2a85' : '#00f5d4');
@@ -1157,24 +933,12 @@
             handleHitAt(cursor.x, cursor.y);
           }
         }
-
-        if (state === 'playing' && ['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) {
-          const idx = Number(e.code.replace('Digit', '')) - 1;
-          if (targets[idx]) {
-            cursor.x = targets[idx].x;
-            cursor.y = targets[idx].y;
-            cursor.active = true;
-            handleHitAt(targets[idx].x, targets[idx].y);
-          }
-        }
       });
 
       window.addEventListener('keyup', (e) => {
         keysPressed.delete(e.code);
       });
 
-      switchPlayerBtn.addEventListener('click', openPlayerMenu);
-      changePlayerEndBtn.addEventListener('click', openPlayerMenu);
       soundBtn.addEventListener('click', () => sound.toggleMute());
       startBtn.addEventListener('click', startGame);
       retryBtn.addEventListener('click', startGame);
@@ -1435,27 +1199,9 @@
           ctx.restore();
         }
 
-        if (state === 'playing' && cursor.active && (
-          keysPressed.has('ArrowLeft') || keysPressed.has('ArrowRight') ||
-          keysPressed.has('ArrowUp') || keysPressed.has('ArrowDown') ||
-          keysPressed.has('KeyW') || keysPressed.has('KeyA') ||
-          keysPressed.has('KeyS') || keysPressed.has('KeyD') ||
-          keysPressed.has('Space')
-        )) {
-          ctx.save();
-          ctx.translate(cursor.x, cursor.y);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(0, 0, 14, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
         ctx.restore();
       }
 
-      renderPlayerChips();
       updateHUD();
 
       let lastTime = performance.now();
